@@ -1,0 +1,4 @@
+[Full Baseline s0 @ NATIVE (H,W)] NMAE=0.0397 | Pear=0.9188 | R2=0.830 | PSNR=17.77dB | SSIM=0.738 | AUC=0.932
+  Hotspot P/R/F1 = [0.212, 0.073, 0.109] | Top-1% P/R/F1 = [0.353, 0.353, 0.353] (31s)
+[Full Novelty s0 @ NATIVE (H,W)] NMAE=0.0396 | Pear=0.9182 | R2=0.827 | PSNR=17.69dB | SSIM=0.739 | AUC=0.936
+  Hotspot P/R/F1 = [0.214, 0.096, 0.133] | Top-1% P/R/F1 = [0.38, 0.38, 0.38] (11s)

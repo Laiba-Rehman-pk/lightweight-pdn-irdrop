@@ -1,0 +1,39 @@
+=== DR. FAHD PAPER TASKS #3 & #4 REPORT (NVIDIA GeForce RTX 5080) ===
+
+[TASK 3] PARAMETERS, GFLOPs, INFERENCE LATENCY & PEAK VRAM (Batch Size = 1, 256x256)
+03 Full Baseline (Late Concat)     | Params:  1.95M | GFLOPs:  22.56 | Latency:  2.97 +/- 0.31 ms/chip | Peak VRAM:   88.0 MB
+04 Lightweight Novelty (FiLM)      | Params:  1.97M | GFLOPs:  22.87 | Latency:  3.21 +/- 0.24 ms/chip | Peak VRAM:   99.9 MB
+  -> Parameter reduction vs PDNNet (17.1M): 8.66x smaller
+
+[TASK 4] STATISTICAL SIGNIFICANCE TESTS ON NMAE GAIN (3,164 Unseen Test Chips)
+
+--- Seed 0 Paired Test @ 256x256 (03 Baseline vs 04 Novelty) (N=3164 test chips) ---
+  Baseline mean NMAE : 0.02569
+  Novelty  mean NMAE : 0.02501
+  Improvement (B - N): +0.00068 (95% CI: [+0.00062, +0.00073])
+  Chip-level win rate: 70.3% of test chips improved
+  Paired t-test      : t = 24.593, p = 0.000e+00
+  Wilcoxon test      : W = 1198279, p = 0.000e+00
+
+--- Multi-Seed Mean Per-Chip Test @ 256x256 (03 [3 conv seeds] vs 04 [5 seeds]) (N=3164 test chips) ---
+  Baseline mean NMAE : 0.02563
+  Novelty  mean NMAE : 0.02500
+  Improvement (B - N): +0.00063 (95% CI: [+0.00060, +0.00067])
+  Chip-level win rate: 76.5% of test chips improved
+  Paired t-test      : t = 35.262, p = 0.000e+00
+  Wilcoxon test      : W = 841018, p = 0.000e+00
+
+--- Seed-Level Welch's t-test ---
+  03 converged seeds (3): [0.02569, 0.02544, 0.02575]
+  04 novelty   seeds (5): [0.02501, 0.02495, 0.02491, 0.02507, 0.02504]
+  Welch t = 6.266, p = 1.528e-02
+
+--- Seed 0 Paired Test @ NATIVE (H,W) (03 Baseline vs 04 Novelty) (N=3164 test chips) ---
+  Baseline mean NMAE : 0.03965
+  Novelty  mean NMAE : 0.03958
+  Improvement (B - N): +0.00008 (95% CI: [+0.00003, +0.00013])
+  Chip-level win rate: 53.9% of test chips improved
+  Paired t-test      : t = 3.080, p = 2.089e-03
+  Wilcoxon test      : W = 2272108, p = 6.697e-06
+
+Report saved to: U:\Laiba\CircuitNet_Local\outputs\paper_flops_and_sigtest.txt

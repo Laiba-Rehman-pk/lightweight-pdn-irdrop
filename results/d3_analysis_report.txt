@@ -1,0 +1,57 @@
+=== CS877 DELIVERABLE 3 ANALYSIS & FIGURES REPORT (NVIDIA GeForce RTX 5080) ===
+
+--- Subgroup Breakdown: Unseen Test Design ---
+Subgroup         |     N |  03 NMAE |  04 NMAE |     Gain |   Win% | 03 HotF1 | 04 HotF1
+zero-riscy-a     |  2042 |  0.02335 |  0.02268 | +0.00067 |  70.9% |   0.0960 |   0.1164
+zero-riscy-b     |  1122 |  0.02996 |  0.02926 | +0.00070 |  69.3% |   0.0266 |   0.0326
+
+--- Subgroup Breakdown: Placement Utilization ---
+Subgroup         |     N |  03 NMAE |  04 NMAE |     Gain |   Win% | 03 HotF1 | 04 HotF1
+u=0.7            |   702 |  0.03100 |  0.03006 | +0.00094 |  76.6% |   0.0815 |   0.0975
+u=0.75           |   683 |  0.02549 |  0.02479 | +0.00070 |  73.5% |   0.0950 |   0.1084
+u=0.8            |   671 |  0.02394 |  0.02313 | +0.00081 |  74.1% |   0.0815 |   0.1000
+u=0.85           |   607 |  0.02334 |  0.02267 | +0.00067 |  70.0% |   0.0585 |   0.0763
+u=0.9            |   501 |  0.02372 |  0.02360 | +0.00012 |  52.5% |   0.0272 |   0.0368
+
+--- Subgroup Breakdown: Macro Count ---
+Subgroup         |     N |  03 NMAE |  04 NMAE |     Gain |   Win% | 03 HotF1 | 04 HotF1
+m=1              |  1024 |  0.02604 |  0.02526 | +0.00078 |  72.9% |   0.0717 |   0.0887
+m=2              |   968 |  0.02510 |  0.02429 | +0.00081 |  74.3% |   0.0680 |   0.0806
+m=3              |   925 |  0.02722 |  0.02669 | +0.00054 |  66.2% |   0.0583 |   0.0769
+m=4              |   247 |  0.02082 |  0.02056 | +0.00026 |  59.5% |   0.1325 |   0.1393
+
+--- Subgroup Breakdown: IR-Drop Peak Severity Quartile ---
+Subgroup         |     N |  03 NMAE |  04 NMAE |     Gain |   Win% | 03 HotF1 | 04 HotF1
+Q1 (Lowest Peak) |   791 |  0.02561 |  0.02494 | +0.00067 |  73.6% |   0.1302 |   0.1485
+Q2 (Low-Mid)     |   791 |  0.02661 |  0.02601 | +0.00060 |  68.0% |   0.0746 |   0.0879
+Q3 (Mid-High)    |   791 |  0.02516 |  0.02457 | +0.00058 |  65.9% |   0.0668 |   0.0824
+Q4 (Highest Peak) |   791 |  0.02539 |  0.02453 | +0.00086 |  73.8% |   0.0139 |   0.0281
+
+--- Error Analysis: Top-5 Hardest Chips for 04 Novelty ---
+  #1 9374-zero-riscy-b-1-c5-u0.7-m1-p6-f0 | 04_NMAE=0.05292 (03=0.05291) | Peak=1.78mV | HotF1: 0.000->0.000
+  #2 9396-zero-riscy-b-1-c5-u0.75-m1-p4-f0 | 04_NMAE=0.05151 (03=0.05363) | Peak=2.56mV | HotF1: 0.000->0.000
+  #3 7793-zero-riscy-a-1-c20-u0.7-m3-p2-f1 | 04_NMAE=0.05115 (03=0.04973) | Peak=1.82mV | HotF1: 0.000->0.000
+  #4 9375-zero-riscy-b-1-c5-u0.7-m1-p7-f0 | 04_NMAE=0.05109 (03=0.05091) | Peak=1.93mV | HotF1: 0.000->0.000
+  #5 9393-zero-riscy-b-1-c5-u0.75-m1-p1-f0 | 04_NMAE=0.05097 (03=0.04906) | Peak=3.98mV | HotF1: 0.000->0.000
+
+--- Failure Cases: Top-5 Chips Where 04 Novelty < 03 Baseline ---
+  #1 8462-zero-riscy-a-2-c20-u0.85-m3-p4-f1 | 03=0.02944 vs 04=0.04026 (delta=-0.01083) | Peak=1.12mV
+  #2 9111-zero-riscy-a-3-c20-u0.85-m3-p5-f1 | 03=0.01592 vs 04=0.02404 (delta=-0.00812) | Peak=0.75mV
+  #3 9434-zero-riscy-b-1-c5-u0.8-m3-p3-f0 | 03=0.03016 vs 04=0.03796 (delta=-0.00780) | Peak=2.23mV
+  #4 10346-zero-riscy-b-3-c20-u0.85-m3-p1-f1 | 03=0.02640 vs 04=0.03382 (delta=-0.00742) | Peak=1.20mV
+  #5 9554-zero-riscy-b-1-c5-u0.8-m3-p3-f1 | 03=0.02979 vs 04=0.03687 (delta=-0.00708) | Peak=1.95mV
+
+--- Biggest Wins: Top-5 Chips Where 04 Novelty >> 03 Baseline ---
+  #1 7797-zero-riscy-a-1-c20-u0.7-m3-p6-f1 | 03=0.04874 vs 04=0.03915 (delta=+0.00958) | Peak=1.81mV
+  #2 8024-zero-riscy-a-2-c2-u0.8-m1-p6-f1 | 03=0.03937 vs 04=0.02988 (delta=+0.00948) | Peak=11.72mV
+  #3 8446-zero-riscy-a-2-c20-u0.85-m1-p4-f1 | 03=0.03363 vs 04=0.02480 (delta=+0.00883) | Peak=1.66mV
+  #4 9083-zero-riscy-a-3-c20-u0.8-m3-p1-f1 | 03=0.03070 vs 04=0.02247 (delta=+0.00823) | Peak=5.95mV
+  #5 9837-zero-riscy-b-2-c5-u0.7-m3-p1-f1 | 03=0.03961 vs 04=0.03168 (delta=+0.00793) | Peak=7.73mV
+Saved Figure 1: U:\Laiba\CircuitNet_Local\outputs\figures\fig1_qualitative_win_median_failure.png
+Saved Figure 2: U:\Laiba\CircuitNet_Local\outputs\figures\fig2_error_dist_and_subgroups.png
+Saved Figure 3: U:\Laiba\CircuitNet_Local\outputs\figures\fig3_ablation_and_pareto.png
+Saved Figure 4: U:\Laiba\CircuitNet_Local\outputs\figures\fig4_resolution_audit_256_vs_native.png
+
+=== ALL DELIVERABLE 3 ANALYSIS & FIGURES COMPLETE ===
+Report: U:\Laiba\CircuitNet_Local\outputs\d3_analysis_report.txt
+Figures folder: U:\Laiba\CircuitNet_Local\outputs\figures

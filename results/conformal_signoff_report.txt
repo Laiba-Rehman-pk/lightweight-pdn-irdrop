@@ -1,0 +1,43 @@
+=== PHASE 1 (OPTION 2): SIGNOFF-SAFE CONFORMAL UNCERTAINTY VERIFICATION (NVIDIA GeForce RTX 5080) ===
+Loaded & evaluated seed 0: U:\Laiba\CircuitNet_Local\outputs\novelty_film_peak_s0.pt
+Loaded & evaluated seed 1: U:\Laiba\CircuitNet_Local\outputs\novelty_film_peak_s1.pt
+Loaded & evaluated seed 2: U:\Laiba\CircuitNet_Local\outputs\novelty_film_peak_s2.pt
+Loaded & evaluated seed 3: U:\Laiba\CircuitNet_Local\outputs\novelty_film_peak_s3.pt
+Loaded & evaluated seed 4: U:\Laiba\CircuitNet_Local\outputs\novelty_film_peak_s4.pt
+
+[1] 5-SEED ENSEMBLE ACCURACY @ 256x256 (3,164 Unseen Test Chips)
+  Single-seed 04 mean : NMAE=0.0250 | Pear=0.9654 | R2=0.930 | HotF1=0.193 | Top1%F1=0.400
+  5-Seed Ensemble 04  : NMAE=0.0241 | Pear=0.9684 | R2=0.936 | HotF1=0.202 | Top1%F1=0.430
+
+[2] UNCERTAINTY CALIBRATION (Ensemble Std vs. Actual Prediction Error)
+  Chip-level  Pearson r = 0.8120 (p=0.00e+00) | Spearman rho = 0.8166 (p=0.00e+00)
+  Pixel-level Pearson r = 0.5308 | Spearman rho = 0.7852
+
+[3] SPLIT CONFORMAL SIGNOFF-SAFE VERIFICATION (20 Splits: N_cal=500, N_test=2,664)
+
+  Spec: Top-20% Severe Chips (80th pct) | Threshold tau = 7.34 mV (Total true violators: 633/3164)
+  Method             |   Coverage (%) |  Viol Recall (%) |  RedHawk Saved (%) | Escapes / 2664
+  Naive AI (No UQ)   |            N/A |  17.46 +/- 0.72 |   95.56 +/- 0.14   |  441.1 +/-  8.2
+  Conformal 90%      |  90.42 +/- 1.53 |  90.56 +/- 1.73 |   43.77 +/- 4.30   |   50.5 +/-  9.4
+  Conformal 95%      |  95.16 +/- 1.23 |  95.05 +/- 1.02 |   27.65 +/- 4.46   |   26.5 +/-  5.6
+  Conformal 99%      |  99.22 +/- 0.44 |  99.89 +/- 0.34 |    1.08 +/- 3.24   |    0.6 +/-  1.8
+
+  Spec: Top-10% Critical Chips (90th pct) | Threshold tau = 12.99 mV (Total true violators: 317/3164)
+  Method             |   Coverage (%) |  Viol Recall (%) |  RedHawk Saved (%) | Escapes / 2664
+  Naive AI (No UQ)   |            N/A |   1.53 +/- 0.29 |   99.82 +/- 0.03   |  263.7 +/-  5.9
+  Conformal 90%      |  90.42 +/- 1.53 |  72.85 +/- 3.81 |   63.67 +/- 3.97   |   72.8 +/- 11.2
+  Conformal 95%      |  95.16 +/- 1.23 |  86.14 +/- 3.40 |   47.21 +/- 5.45   |   37.2 +/-  9.7
+  Conformal 99%      |  99.22 +/- 0.44 |  97.84 +/- 2.20 |   10.36 +/- 9.14   |    5.8 +/-  6.0
+
+  Spec: Fixed Budget >= 5.0 mV | Threshold tau = 5.00 mV (Total true violators: 967/3164)
+  Method             |   Coverage (%) |  Viol Recall (%) |  RedHawk Saved (%) | Escapes / 2664
+  Naive AI (No UQ)   |            N/A |  40.44 +/- 0.73 |   85.78 +/- 0.26   |  485.2 +/-  7.5
+  Conformal 90%      |  90.42 +/- 1.53 |  93.71 +/- 1.05 |   29.88 +/- 3.39   |   51.2 +/-  8.8
+  Conformal 95%      |  95.16 +/- 1.23 |  97.13 +/- 1.17 |   16.69 +/- 4.11   |   23.4 +/-  9.6
+  Conformal 99%      |  99.22 +/- 0.44 | 100.00 +/- 0.00 |    0.00 +/- 0.00   |    0.0 +/-  0.0
+
+[4] PIXEL-LEVEL 95% CONFORMAL UPPER BOUND CHECK (N_test=2,664 chips)
+  Conformal quantile q_95 = 2.707 | Empirical pixel coverage = 95.02% (Target >= 95.0%)
+Saved Figure 5: U:\Laiba\CircuitNet_Local\outputs\figures\fig5_conformal_signoff_verification.png
+
+Completed in 182.1s | Report: U:\Laiba\CircuitNet_Local\outputs\conformal_signoff_report.txt

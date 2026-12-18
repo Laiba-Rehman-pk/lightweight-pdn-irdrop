@@ -1,0 +1,26 @@
+# Python / virtual environments
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+outputs/
+
+# Large datasets, archives, and model checkpoints (never push to GitHub)
+*.npy
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.tar
+*.tar.gz
+*.tar.gz.*
+*.gz
+*.zip
+*.def
+
+# OS / IDE clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
